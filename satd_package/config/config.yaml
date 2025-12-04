@@ -1,0 +1,134 @@
+# SATD Replication Package Configuration
+# This file centralizes all paths, parameters, and settings for the research
+
+# =====================================
+# Data Paths
+# =====================================
+data:
+  # Path to pickle files containing project metadata
+  satd_oracle: "data/SATD_Oracle.pkl"
+  non_ml_oracle: "data/Non_ML_Oracle.pkl"
+
+  # CSV files with comments and SATD detection results
+  ml_comments_satd: "data/new_ml_comments-SATD.csv"
+  non_ml_comments_satd: "data/RQ1_NON_comments_SATD.csv"
+
+  # RQ2/RQ3 Manual analysis
+  manual_analysis: "src/RQ23/ManualAnalysis.csv"
+
+  # RQ4 Genealogy
+  ml_genealogy: "src/RQ4/ML_Data/add_sub_genealogy_postProcessed.csv"
+  non_ml_genealogy: "src/RQ4/NON_Data/add_sub_genealogy_allcols.csv"
+
+  # RQ5 Feature matrix
+  rq5_removal_data: "src/RQ5/satd_rq5_data-REMOVE.csv"
+  rq5_removal_all_cols: "src/RQ5/satd_rq5_data-REMOVE_ALL_COLS.csv"
+
+# =====================================
+# Output Paths
+# =====================================
+output:
+  plots_dir: "plots"
+  results_dir: "output"
+  logs_dir: "logs"
+
+# =====================================
+# Research Question Specific Parameters
+# =====================================
+rq:
+  # RQ1: SATD Prevalence
+  rq1:
+    sample_size: 10000
+    bootstrap_iterations: 100
+    ml_domains: ["car", "game", "NLP", "vision", "voice", "ML"]
+
+    # Cleaning parameters - filter out license comments
+    license_keywords:
+      - "WITHOUT WARRANTIES OR CONDITIONS"
+      - "OR CONDITIONS OF ANY KIND"
+      - "IS PROVIDED AS IS WITHOUT"
+
+    # Stratified sampling
+    stratified_sample_size: 381
+    stratified_min_per_domain: 25
+
+  # RQ2/3: SATD Types and ML Domains
+  rq2_3:
+    bavota_baseline:
+      code: 30
+      requirement: 20
+      defect: 20
+      design: 13
+      test: 8
+      documentation: 7
+      hold: 0
+      configuration: 0
+
+  # RQ4: SATD Genealogy/Survival
+  rq4:
+    genealogy_csv: "data/everycommitmodificationgenealogy.csv"
+    add_sub_genealogy: "data/add_sub_genealogy.csv"
+
+  # RQ5: Feature Importance
+  rq5:
+    n_bootstrap: 100
+    test_size: 0.33
+    random_state: 13
+    rf_n_estimators: 500
+    quartile_low: 25
+    quartile_high: 75
+    correlation_threshold: 0.7
+
+# =====================================
+# SATD Detection Parameters
+# =====================================
+satd_detection:
+  # Java tool paths
+  java_tool_jar: "SATD_detector_tool/Jar_Files/satd_detector.jar"
+  java_opencsv_jar: "SATD_detector_tool/Jar_Files/opencsv-5.3.jar"
+
+  # Comment extraction
+  comment_mime_type: "text/x-python"
+
+  # Detection keywords (used in fallback Python detection)
+  keywords:
+    - "TODO"
+    - "FIXME"
+    - "HACK"
+    - "XXX"
+    - "BUG"
+    - "KLUDGE"
+    - "REFACTOR"
+
+# =====================================
+# Statistical Testing Parameters
+# =====================================
+statistics:
+  effect_size_thresholds:
+    cohen_d:
+      negligible: 0.2
+      small: 0.5
+      medium: 0.8
+      large: 1.0
+
+  alpha: 0.05
+
+# =====================================
+# Logging Configuration
+# =====================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/satd_analysis.log"
+
+# =====================================
+# Processing Parameters
+# =====================================
+processing:
+  # Parallel processing
+  n_jobs: -1  # -1 means use all available processors
+
+  # Comment normalization
+  normalize_comments: true
+  remove_punctuation: true
+  lowercase: true

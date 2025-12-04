@@ -1,0 +1,7 @@
+INDEX VERSION 1.131+/Users/aadityabhatia/Documents/GitHub/0SATDResearch/Java_Project/.metadata/.plugins/org.eclipse.jdt.core
+2844733919.index
+2248546199.index
+2718225672.index
+899550012.index
+1865797976.index
+2540607589.index
